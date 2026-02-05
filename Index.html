@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hey You 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      height: 100vh;
+      background: linear-gradient(
+          rgba(0,0,0,0.65),
+          rgba(0,0,0,0.65)
+        ),
+        url("https://images.unsplash.com/photo-1546519638-68e109498ffc");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.8;
+      animation: float 6s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.8; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .box {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 35px;
+      border-radius: 22px;
+      max-width: 380px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+      font-size: 26px;
+    }
+
+    p {
+      margin-bottom: 25px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.3s ease;
+    }
+
+    /* 🌟 GLOWING YES BUTTON */
+    .yes {
+      background: #f39c12;
+      color: white;
+      left: 40px;
+      bottom: 20px;
+      box-shadow: 0 0 10px #f39c12;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px #f39c12;
+      }
+      to {
+        box-shadow: 0 0 25px #f1c40f, 0 0 45px #f39c12;
+      }
+    }
+
+    .yes:hover {
+      transform: scale(1.15);
+    }
+
+    .no {
+      background: #95a5a6;
+      color: white;
+      right: 40px;
+      bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Anime sparkles -->
+  <div class="sparkle" style="left:10%">✨</div>
+  <div class="sparkle" style="left:30%">🌸</div>
+  <div class="sparkle" style="left:50%">💫</div>
+  <div class="sparkle" style="left:70%">✨</div>
+  <div class="sparkle" style="left:90%">🌸</div>
+
+  <div class="box">
+    <h1>Hey my prettiest boy 🌙</h1>
+    <p>
+      This little anime moment is just for you 🏀✨<br><br>
+      Would you like to be friends with me,<br>
+      like <b>friends forever</b>? 💙
+    </p>
+
+    <div class="buttons">
+      <button class="yes"
+        onclick="alert('YAY 🥹🏀✨ Friends forever!! This made me really happy 💙')">
+        Yes
+      </button>
+
+      <button class="no" id="noBtn">
+        No
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200;
+      const y = Math.random() * 80;
+      noBtn.style.transform = `translate(${x}px, -${y}px)`;
+    });
+  </script>
+
+</body>
+</html>
